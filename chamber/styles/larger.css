@@ -28,6 +28,12 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* Join: membership cards move to the right of the form */
+  .join-layout {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+
   .footer-social {
     text-align: center;
   }

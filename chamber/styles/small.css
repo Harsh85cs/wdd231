@@ -18,6 +18,11 @@
   --clear: #ffffff00;
   --shadow: 0 2px 8px #00000026;
   --radius: 10px;
+  --bronze: #a0673a;
+  --nonprofit: #4a7c59;
+  --error: #b3261e;
+  --success: #2e7d32;
+  --backdrop: #000000a6;
 }
 
 body {
@@ -350,4 +355,206 @@ footer address {
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ---------- Join page ---------- */
+.page-title {
+  color: var(--primary);
+}
+
+.join-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.join-form fieldset {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+
+.join-form legend {
+  font-weight: 700;
+  color: var(--primary);
+  padding: 0 0.5rem;
+}
+
+.join-form label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.join-form input,
+.join-form select,
+.join-form textarea {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  margin-top: 0.3rem;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid var(--muted);
+  border-left: 6px solid var(--muted);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.join-form input:required,
+.join-form select:required {
+  border-left-color: var(--error);
+}
+
+.join-form input:required:valid,
+.join-form select:required:valid {
+  border-left-color: var(--success);
+}
+
+.join-form .submit-btn {
+  width: auto;
+  border: none;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  padding: 0.8rem 2rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.join-form .submit-btn:hover {
+  background: var(--primary-dark);
+}
+
+.levels h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+.level-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 8px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: card-in 0.8s ease-out forwards;
+}
+
+.level-card h3 {
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.level-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.level-card a {
+  font-weight: 700;
+}
+
+.level-card.np {
+  border-left-color: var(--nonprofit);
+  animation-delay: 0.2s;
+}
+
+.level-card.bronze {
+  border-left-color: var(--bronze);
+  animation-delay: 0.5s;
+}
+
+.level-card.silver {
+  border-left-color: var(--silver);
+  animation-delay: 0.8s;
+}
+
+.level-card.gold {
+  border-left-color: var(--accent);
+  animation-delay: 1.1s;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-card {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.level-modal {
+  width: 90%;
+  max-width: 28rem;
+  border: none;
+  border-top: 8px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.level-modal::backdrop {
+  background: var(--backdrop);
+}
+
+.level-modal h3 {
+  color: var(--primary);
+}
+
+.level-modal .price {
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.level-modal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.close-btn {
+  border: none;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ---------- Thank you page ---------- */
+.results-card {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+}
+
+.results-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.results-list dt {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.results-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
